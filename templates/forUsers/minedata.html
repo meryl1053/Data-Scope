@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mine Data</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Kanit&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" 
+  integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+
+  <link rel="stylesheet" href="/static/css/font-awesome.css">
+  <link rel="stylesheet" href="/static/css/mine.css">
+</head>
+
+<body>
+  <div class="grid">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-offset-1 col-md-2">
+          <div class="grid-line"></div>
+        </div>
+        <div class="col-md-2">
+          <div class="grid-line"></div>
+        </div>
+        <div class="col-md-2">
+          <div class="grid-line"></div>
+        </div>
+        <div class="col-md-2">
+          <div class="grid-line"></div>
+        </div>
+        <div class="col-md-2">
+          <div class="grid-line" style="margin-right:-30px;border-right:1px solid #ccc"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- <div id="background"></div> -->
+  <canvas class="background" id="background"></canvas>
+
+  <main class="main">
+    <header>
+      <div class="container">
+        <div class="title">
+          <div class="row">
+            <div class="col-md-offset-1 col-md-6">
+              <h1 id="back">Mine</h1>
+            </div>
+          </div>
+        </div>
+        <div class="subtitle">
+          <div class="row">
+            <div class="col-md-offset-1 col-md-2">
+              <a class="dam" href="{% url 'mine' %}?username={{username}}" >
+                <h3>Mine</h3>
+              </a>
+            </div>
+            <div class="col-md-2">
+              <a class="dam" href="{% url 'compare' %}">
+                <h3>Compare</h3>
+              </a>
+            </div>
+            <div class="col-md-2">
+              <a class="dam" href="{% url 'track' %}">
+                <h3>Track</h3>
+              </a>
+            </div>
+            <div class="col-md-2">
+              <a class="dam" href="{% url 'request' %}">
+                <h3>Request</h3>
+              </a>
+            </div>
+            <div class="col-md-2" id="help">
+              <a class="dam" href="#">
+                <h3>Help</h3>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container mt-5">
+      <section class="search">
+        <div class="container">
+          <div class="row">
+            <form action="{% url 'btnmine'%}" method="post">
+              {% csrf_token %}
+              <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon3">product id</span>
+                </div>
+                <input type="text" class="form-control bg-dark text-white" name="product_id" id="basic-url" minlength="10" maxlength="10"
+                value="{{product_id}}"
+                >
+              
+                <button class="btn btn-outline-secondary text-dark" type="submit" id="mineBtn">Mine</button>
+                
+              </div>
+            </form>
+          </div>
+          
+        </div>
+      </section>
+
+      <section id="data"> 
+        <div class="container">
+          <table class="table table-striped table-dark">
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Name</th>
+                <th scope="col">Date</th>
+                <th scope="col">star</th>
+                <th scope="col">Comment</th>
+              </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>  <!-- 1-indexed -->
+                        <td>{{ row.Names }}</td>
+                        <td>{{ row.Date }}</td>
+                        <td>{{ row.Rating }}</td>
+                        <td>{{ row.Review }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="download container text-center">
+          <label for="fileformat" class="text-dark">file format</label> <br>
+          <a type="button" class="btn btn-success m-2 " href="{% url 'downloadbtn' file='data.csv' %}" download>Download csv</a>
+          <a type="button" class="btn btn-success m-2 " href="{% url 'downloadbtn' file='data.xlsx' %}" download>Download xlsx</a>
+        </div>
+      </section>
+    </div>
+
+  </main>
+  <script src="/static/js/jquery-1.11.0.min.js"></script>
+  <script src="/static/js/bootstrap.min.js"></script>
+
+  <script src="/static/js/auth/checkauth.js"></script>
+  <script src="/static/js/user/getData.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.2/particles.min.js"></script>
+
+</body>
+
+</html>
